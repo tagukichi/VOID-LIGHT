@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | VOIDLIGHT STUDIO</title>
+  <meta name="description" content="VOIDLIGHT STUDIOへのお問い合わせ。プロジェクトのご相談、お見積もり依頼はこちらからお気軽にどうぞ。">
+  <meta property="og:title" content="Contact | VOIDLIGHT STUDIO">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-intro {
+      padding-block: var(--space-2xl) var(--space-xl);
+      background: var(--color-base);
+    }
+    .contact-intro__text {
+      max-width: 640px;
+      font-size: var(--fs-h3);
+      font-family: var(--font-ja);
+      color: var(--color-text-muted);
+      line-height: 1.8;
+    }
+
+    .contact-main {
+      padding-block: 0 var(--space-3xl);
+      background: var(--color-base);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .contact-form-wrap {
+      padding: var(--space-2xl);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .form-select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-ja);
+      font-size: var(--fs-body);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+    }
+    .form-select:focus {
+      border-color: var(--color-purple);
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.12);
+    }
+    .form-select option {
+      background: var(--color-surface-1);
+      color: var(--color-text-primary);
+    }
+
+    .form-checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+    }
+    .form-checkbox input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--color-purple);
+      cursor: pointer;
+    }
+
+    .form-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--space-lg);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .form-note {
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+      max-width: 260px;
+      line-height: 1.6;
+    }
+
+    .contact-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-xl));
+    }
+
+    .info-card {
+      padding: var(--space-xl);
+    }
+    .info-card__title {
+      font-family: var(--font-latin);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-cyan);
+      margin-bottom: var(--space-lg);
+    }
+
+    .info-item {
+      margin-bottom: var(--space-lg);
+    }
+    .info-item:last-child { margin-bottom: 0; }
+
+    .office-map-wrap {
+      margin-top: var(--space-2xl);
+    }
+
+    .faq-section {
+      padding-block: var(--space-3xl);
+      background: var(--color-surface-1);
+      clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%);
+      margin-top: -1px;
+    }
+
+    .faq-list {
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-lg);
+      cursor: pointer;
+      font-family: var(--font-ja);
+      font-weight: 700;
+      font-size: var(--fs-body);
+      transition: color 0.3s;
+      list-style: none;
+      user-select: none;
+    }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question:hover { color: var(--color-cyan); }
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-hover);
+      color: var(--color-purple);
+    }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      padding-bottom: var(--space-lg);
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-sidebar { position: static; }
+      .faq-section { clip-path: none; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo__void">VOID</span><span class="logo__light">LIGHT</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="company.html" class="nav-link">About</a>
+      <a href="service.html" class="nav-link">Works</a>
+      <a href="contact.html" class="nav-link is-active">Contact</a>
+    </nav>
+    <a href="contact.html" class="btn btn--grad-border header-cta">Contact Us</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="company.html" class="nav-link">About</a>
+  <a href="service.html" class="nav-link">Works</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <p class="page-header__label">Contact</p>
+    <h1 class="page-header__title font-display">
+      あなたのビジョンを、<br><span class="gradient-text">聞かせてください。</span>
+    </h1>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="contact-intro">
+  <div class="container">
+    <p class="contact-intro__text reveal">
+      どんな段階のプロジェクトでも構いません。「こんなことをやりたい」という曖昧なイメージでも、私たちは全力でお応えします。まず、話してみましょう。
+    </p>
+  </div>
+</section>
+
+<!-- MAIN CONTACT -->
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Form -->
+      <div class="reveal">
+        <form class="contact-form-wrap glass-card" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">お名前 *</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="山田 太郎" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="company">会社名</label>
+              <input class="form-input" type="text" id="company" name="company" placeholder="株式会社 EXAMPLE">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">メールアドレス *</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="hello@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="budget">予算感</label>
+              <select class="form-select" id="budget" name="budget">
+                <option value="">選択してください</option>
+                <option value="under500k">〜 ¥500,000</option>
+                <option value="500k-1m">¥500,000 〜 ¥1,000,000</option>
+                <option value="1m-3m">¥1,000,000 〜 ¥3,000,000</option>
+                <option value="3m-5m">¥3,000,000 〜 ¥5,000,000</option>
+                <option value="over5m">¥5,000,000 〜</option>
+                <option value="undecided">未定・要相談</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ご希望のサービス</label>
+            <div class="form-checkbox-group">
+              <label class="form-checkbox"><input type="checkbox" name="service" value="brand"> ブランド戦略</label>
+              <label class="form-checkbox"><input type="checkbox" name="service" value="uiux"> UI・UXデザイン</label>
+              <label class="form-checkbox"><input type="checkbox" name="service" value="motion"> モーションデザイン</label>
+              <label class="form-checkbox"><input type="checkbox" name="service" value="frontend"> フロントエンド開発</label>
+              <label class="form-checkbox"><input type="checkbox" name="service" value="direction"> クリエイティブディレクション</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">プロジェクトの詳細 *</label>
+            <textarea class="form-textarea" id="message" name="message" rows="6" placeholder="どのようなプロジェクトをお考えですか？背景や目的、現状の課題などをできるだけ詳しくお聞かせください。" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="timeline">希望納期・スケジュール</label>
+            <input class="form-input" type="text" id="timeline" name="timeline" placeholder="例：3ヶ月後のローンチを想定、2026年秋目標">
+          </div>
+
+          <div class="form-submit-row">
+            <p class="form-note">通常2営業日以内にご返信いたします。お急ぎの場合はメールにてご連絡ください。</p>
+            <button type="submit" class="btn btn--grad-fill">
+              送信する
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="contact-sidebar reveal reveal--delay-2">
+        <div class="info-card glass-card glass-card--purple">
+          <p class="info-card__title">Contact Info</p>
+          <div class="info-item">
+            <p class="info-item__label">Email</p>
+            <p class="info-item__value"><a href="mailto:hello@voidlight.studio" style="color:var(--color-cyan)">hello@voidlight.studio</a></p>
+          </div>
+          <div class="info-item">
+            <p class="info-item__label">Phone</p>
+            <p class="info-item__value">+81 (03) 1234-5678<br><span style="font-size:var(--fs-small)">平日 10:00〜18:00</span></p>
+          </div>
+          <div class="info-item">
+            <p class="info-item__label">Office</p>
+            <p class="info-item__value">〒150-0001<br>東京都渋谷区神宮前 3-1-25<br>VOID BUILDING 8F</p>
+          </div>
+        </div>
+
+        <div class="info-card glass-card">
+          <p class="info-card__title">SNS</p>
+          <div class="info-item">
+            <p class="info-item__value">
+              <a href="#" style="color:var(--color-text-muted); transition:color 0.3s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#6b7280'">X (Twitter) @voidlight_studio</a>
+            </p>
+          </div>
+          <div class="info-item">
+            <p class="info-item__value">
+              <a href="#" style="color:var(--color-text-muted); transition:color 0.3s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#6b7280'">Instagram @voidlight.studio</a>
+            </p>
+          </div>
+          <div class="info-item" style="margin-bottom:0">
+            <p class="info-item__value">
+              <a href="#" style="color:var(--color-text-muted); transition:color 0.3s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#6b7280'">Behance / VOIDLIGHT STUDIO</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Office Map -->
+    <div class="office-map-wrap reveal">
+      <div class="office-map" style="height: 320px;">
+        <img src="https://placehold.co/1280x320/111118/a855f7?text=OFFICE+MAP+-+SHIBUYA%2C+TOKYO" alt="オフィスマップ" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">FAQ</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">よくある<span class="gradient-text">ご質問。</span></h2>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          どのような規模のプロジェクトを受け付けていますか？
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <p class="faq-answer">スタートアップの初回ブランディングから、エンタープライズの大規模デジタル変革まで、幅広く対応しています。最小ロットは¥500,000〜となりますが、プロジェクトの性質によって柔軟にご相談ください。</p>
+      </details>
+
+      <details class="faq-item reveal reveal--delay-1">
+        <summary class="faq-question">
+          制作期間はどのくらいかかりますか？
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <p class="faq-answer">サービスの種類と規模によって異なりますが、単体サービス（UI/UXデザインのみ等）の場合は4〜8週間、フルブランディング＋サイト制作の場合は3〜6ヶ月が目安です。タイトなスケジュールにも対応できるケースがございますので、まずはご相談ください。</p>
+      </details>
+
+      <details class="faq-item reveal reveal--delay-2">
+        <summary class="faq-question">
+          既存のブランドがありますが、リニューアルは可能ですか？
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <p class="faq-answer">もちろん可能です。既存ブランドの資産を活かしながら、現代のデジタル環境に最適化するエボリューション型のリニューアルも得意としています。まずは既存の資産の棚卸しから始めましょう。</p>
+      </details>
+
+      <details class="faq-item reveal reveal--delay-3">
+        <summary class="faq-question">
+          オンラインでの打ち合わせに対応していますか？
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <p class="faq-answer">はい、完全リモートでの進行も可能です。Zoom / Google Meet / FigmaなどのツールをフルにSTUDIOを使ったコラボレーションにも対応しています。海外クライアントのプロジェクトも多数経験があります。</p>
+      </details>
+
+      <details class="faq-item reveal reveal--delay-4">
+        <summary class="faq-question">
+          納品後のサポートはありますか？
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <p class="faq-answer">全プランに納品後のサポート期間が含まれています（Sprintプラン：1ヶ月、Studioプラン：3ヶ月）。また、月額制の継続サポートプランもご用意しています。公開後のデータ分析や継続的な改善も、私たちと一緒に行いましょう。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="cta-band__bg-text" aria-hidden="true">HELLO</div>
+  <div class="container">
+    <div class="cta-band__content reveal">
+      <h2 class="cta-band__title font-display">
+        まずは、<span class="gradient-text--glow">話しましょう。</span>
+      </h2>
+      <p class="cta-band__sub">30分の無料相談から始めましょう。あなたのプロジェクトの可能性を、一緒に探ります。</p>
+      <a href="#contact-form" class="btn btn--grad-fill">
+        フォームで相談する
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__logo">
+          <a href="index.html" class="site-logo"><span class="logo__void">VOID</span><span class="logo__light">LIGHT</span></a>
+        </div>
+        <p class="footer-brand__tagline">Where Darkness Meets Brilliance.</p>
+        <div class="footer-social">
+          <a href="#">X (Twitter)</a>
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="index.html" class="footer-nav-link">Home</a>
+        <a href="company.html" class="footer-nav-link">About</a>
+        <a href="service.html" class="footer-nav-link">Works</a>
+        <a href="service.html" class="footer-nav-link">Services</a>
+        <a href="contact.html" class="footer-nav-link">Contact</a>
+        <a href="#" class="footer-nav-link">Privacy</a>
+      </nav>
+      <div class="footer-info">
+        <p class="footer-info__copy">Tokyo, Japan<br>hello@voidlight.studio</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="footer-bottom">© 2026 VOIDLIGHT STUDIO. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
+  }, { passive: true });
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('is-open');
+    mobileNav.classList.toggle('is-open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Form submit handler (demo)
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = '送信完了 ✓';
+    btn.style.background = 'linear-gradient(135deg, #22d3ee 0%, #a855f7 100%)';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>

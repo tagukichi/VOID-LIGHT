@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | VOIDLIGHT STUDIO</title>
+  <meta name="description" content="VOIDLIGHT STUDIOについて。私たちのミッション、ビジョン、チームをご紹介します。深淵と閃き——私たちは光を意志として持った創り手です。">
+  <meta property="og:title" content="About | VOIDLIGHT STUDIO">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─── Mission & Vision ─── */
+    .mission-section {
+      padding-block: var(--space-3xl);
+      background: var(--color-base);
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .mission-text__label {
+      font-family: var(--font-latin);
+      font-size: var(--fs-label);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-cyan);
+      margin-bottom: var(--space-sm);
+    }
+    .mission-text__heading {
+      font-family: var(--font-display);
+      font-size: var(--fs-h1);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: var(--space-lg);
+    }
+    .mission-text__body {
+      font-size: var(--fs-body);
+      color: var(--color-text-muted);
+      line-height: 1.9;
+    }
+    .mission-text__body + .mission-text__body {
+      margin-top: var(--space-md);
+    }
+
+    .vision-cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .vision-card {
+      padding: var(--space-lg);
+    }
+    .vision-card__title {
+      font-family: var(--font-display);
+      font-size: var(--fs-h3);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-xs);
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .vision-card__text {
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    /* ─── Team ─── */
+    .team-section {
+      padding-block: var(--space-3xl);
+      background: var(--color-surface-1);
+      clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+      margin-block: -1px;
+    }
+
+    /* ─── Stats ─── */
+    .stats-section {
+      padding-block: var(--space-2xl);
+      background: var(--color-base);
+    }
+
+    /* ─── Awards ─── */
+    .awards-section {
+      padding-block: var(--space-3xl);
+      background: var(--color-base);
+    }
+
+    @media (max-width: 768px) {
+      .mission-grid { grid-template-columns: 1fr; }
+      .team-section { clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo__void">VOID</span><span class="logo__light">LIGHT</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="company.html" class="nav-link is-active">About</a>
+      <a href="service.html" class="nav-link">Works</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <a href="contact.html" class="btn btn--grad-border header-cta">Contact Us</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="company.html" class="nav-link">About</a>
+  <a href="service.html" class="nav-link">Works</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <p class="page-header__label">About</p>
+    <h1 class="page-header__title font-display">
+      私たちは、<br><span class="gradient-text">光を持った</span><br>創り手です。
+    </h1>
+  </div>
+</div>
+
+<!-- MISSION & VISION -->
+<section class="mission-section">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="reveal">
+        <p class="mission-text__label">Our Mission</p>
+        <h2 class="mission-text__heading font-display">
+          深淵の中に、<br><span class="gradient-text">意志の光を。</span>
+        </h2>
+        <p class="mission-text__body">
+          私たちVOIDLIGHT STUDIOは、「最先端のデジタル体験を創り出す」という一点に集中したクリエイティブスタジオです。漆黒のような静寂の中から、一瞬で世界を変える閃きを生み出す——それが私たちの存在意義です。
+        </p>
+        <p class="mission-text__body">
+          クライアントのブランドが持つ本質的な「意志」を深掘りし、それをデジタルという媒体を通じて視覚・感覚・感情の3層で表現します。受け取った人が「初めて見た」と感じる体験を、過剰な装飾ではなく余白と光の対比だけで実現することが、私たちの方法論です。
+        </p>
+      </div>
+
+      <div class="vision-cards reveal reveal--delay-2">
+        <div class="vision-card glass-card glass-card--purple">
+          <h3 class="vision-card__title">Vision</h3>
+          <p class="vision-card__text">デジタルの暗闇に光跡を残す。すべての作品が、5年後も「あれは革命だった」と語り継がれる存在であること。</p>
+        </div>
+        <div class="vision-card glass-card glass-card--cyan">
+          <h3 class="vision-card__title">Values</h3>
+          <p class="vision-card__text">妥協しない審美眼。説明できる根拠のある美しさ。クライアントの成功が私たちの成功であるという信念。</p>
+        </div>
+        <div class="vision-card glass-card">
+          <h3 class="vision-card__title">Approach</h3>
+          <p class="vision-card__text">戦略→設計→実装の全工程を内製化。一つの声から一つの体験へ——断片のないクリエイティブを届ける。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item reveal">
+        <div class="stat-item__num">127+</div>
+        <div class="stat-item__label">プロジェクト完遂数</div>
+      </div>
+      <div class="stat-item reveal reveal--delay-1">
+        <div class="stat-item__num">98%</div>
+        <div class="stat-item__label">クライアント満足度</div>
+      </div>
+      <div class="stat-item reveal reveal--delay-2">
+        <div class="stat-item__num">12</div>
+        <div class="stat-item__label">国際受賞歴</div>
+      </div>
+      <div class="stat-item reveal reveal--delay-3">
+        <div class="stat-item__num">2019</div>
+        <div class="stat-item__label">創業年</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Our Team</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">闇を愛する、<span class="gradient-text">創り手たち。</span></h2>
+        <p class="section-heading__ja">それぞれの専門性が、一つの光として収束する。</p>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card glass-card reveal">
+        <img class="team-card__img" src="https://picsum.photos/seed/tm1/400/500" alt="Kai Mori">
+        <div class="team-card__info">
+          <h3 class="team-card__name">Kai Mori</h3>
+          <p class="team-card__role">Founder & Creative Director</p>
+        </div>
+      </div>
+      <div class="team-card glass-card reveal reveal--delay-1">
+        <img class="team-card__img" src="https://picsum.photos/seed/tm2/400/500" alt="Sora Nakamura">
+        <div class="team-card__info">
+          <h3 class="team-card__name">Sora Nakamura</h3>
+          <p class="team-card__role">Lead UI/UX Designer</p>
+        </div>
+      </div>
+      <div class="team-card glass-card reveal reveal--delay-2">
+        <img class="team-card__img" src="https://picsum.photos/seed/tm3/400/500" alt="Ren Tsukamoto">
+        <div class="team-card__info">
+          <h3 class="team-card__name">Ren Tsukamoto</h3>
+          <p class="team-card__role">Motion & Interaction</p>
+        </div>
+      </div>
+      <div class="team-card glass-card reveal reveal--delay-3">
+        <img class="team-card__img" src="https://picsum.photos/seed/tm4/400/500" alt="Hana Iida">
+        <div class="team-card__info">
+          <h3 class="team-card__name">Hana Iida</h3>
+          <p class="team-card__role">Frontend Engineer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Recognition</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">世界が認めた、<span class="gradient-text">12の証明。</span></h2>
+      </div>
+    </div>
+
+    <div class="awards-list">
+      <div class="award-item reveal">
+        <span class="award-item__year">2026</span>
+        <span class="award-item__name">Awwwards Site of the Year</span>
+        <span class="award-item__badge">Gold</span>
+      </div>
+      <div class="award-item reveal reveal--delay-1">
+        <span class="award-item__year">2025</span>
+        <span class="award-item__name">FWA — Site of the Month</span>
+        <span class="award-item__badge">Winner</span>
+      </div>
+      <div class="award-item reveal reveal--delay-2">
+        <span class="award-item__year">2025</span>
+        <span class="award-item__name">CSS Design Awards — Best UI Design</span>
+        <span class="award-item__badge">Platinum</span>
+      </div>
+      <div class="award-item reveal reveal--delay-3">
+        <span class="award-item__year">2024</span>
+        <span class="award-item__name">Communication Arts — Digital Design</span>
+        <span class="award-item__badge">Winner</span>
+      </div>
+      <div class="award-item reveal reveal--delay-4">
+        <span class="award-item__year">2024</span>
+        <span class="award-item__name">Cannes Lions — Craft / Digital Craft</span>
+        <span class="award-item__badge">Silver</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="cta-band__bg-text" aria-hidden="true">JOIN</div>
+  <div class="container">
+    <div class="cta-band__content reveal">
+      <h2 class="cta-band__title font-display">
+        一緒に、<span class="gradient-text--glow">暗闇を照らそう。</span>
+      </h2>
+      <p class="cta-band__sub">あなたのプロジェクトを、世界が見たことのない体験に変えましょう。</p>
+      <a href="contact.html" class="btn btn--grad-fill">
+        プロジェクトを相談する
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__logo">
+          <a href="index.html" class="site-logo"><span class="logo__void">VOID</span><span class="logo__light">LIGHT</span></a>
+        </div>
+        <p class="footer-brand__tagline">Where Darkness Meets Brilliance.</p>
+        <div class="footer-social">
+          <a href="#">X (Twitter)</a>
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="index.html" class="footer-nav-link">Home</a>
+        <a href="company.html" class="footer-nav-link">About</a>
+        <a href="service.html" class="footer-nav-link">Works</a>
+        <a href="service.html" class="footer-nav-link">Services</a>
+        <a href="contact.html" class="footer-nav-link">Contact</a>
+        <a href="#" class="footer-nav-link">Privacy</a>
+      </nav>
+      <div class="footer-info">
+        <p class="footer-info__copy">Tokyo, Japan<br>hello@voidlight.studio</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="footer-bottom">© 2026 VOIDLIGHT STUDIO. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
+  }, { passive: true });
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('is-open');
+    mobileNav.classList.toggle('is-open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>

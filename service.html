@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works & Services | VOIDLIGHT STUDIO</title>
+  <meta name="description" content="VOIDLIGHT STUDIOの実績とサービス。UI/UXデザイン、ブランド戦略、モーションデザイン、フロントエンド開発の事例をご覧ください。">
+  <meta property="og:title" content="Works & Services | VOIDLIGHT STUDIO">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─── All Works ─── */
+    .all-works-section {
+      padding-block: var(--space-2xl) var(--space-3xl);
+      background: var(--color-base);
+    }
+
+    .works-filter {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+    .filter-btn {
+      font-family: var(--font-latin);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: all 0.3s var(--ease-hover);
+    }
+    .filter-btn:hover,
+    .filter-btn.is-active {
+      color: var(--color-text-primary);
+      border-color: var(--color-purple);
+      background: rgba(168,85,247,0.08);
+    }
+
+    .all-works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+    .all-works-grid .work-card:nth-child(3n+2) { margin-top: clamp(2rem, 4vw, 3.5rem); }
+
+    /* ─── Service Detail ─── */
+    .service-detail-section {
+      padding-block: var(--space-3xl);
+      background: var(--color-surface-1);
+      clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+      margin-block: -1px;
+    }
+
+    .service-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+
+    .service-detail-card {
+      padding: var(--space-xl);
+    }
+    .service-detail-card__num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(168,85,247,0.1);
+      margin-bottom: var(--space-md);
+      transition: color 0.3s;
+    }
+    .service-detail-card:hover .service-detail-card__num {
+      color: rgba(168,85,247,0.25);
+    }
+    .service-detail-card__name {
+      font-family: var(--font-ja);
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      transition: color 0.3s;
+    }
+    .service-detail-card:hover .service-detail-card__name {
+      color: var(--color-cyan);
+    }
+    .service-detail-card__text {
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+    .service-detail-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .service-tag {
+      font-family: var(--font-latin);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      background: rgba(168,85,247,0.1);
+      color: var(--color-purple);
+      border: 1px solid rgba(168,85,247,0.2);
+    }
+
+    /* ─── Process ─── */
+    .process-section {
+      padding-block: var(--space-3xl);
+      background: var(--color-base);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2rem;
+      left: calc(var(--space-xl) / 2);
+      right: calc(var(--space-xl) / 2);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(168,85,247,0.3), rgba(34,211,238,0.3));
+    }
+    .process-step__num {
+      font-family: var(--font-display);
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-md);
+      position: relative;
+      z-index: 1;
+    }
+    .process-step__name {
+      font-family: var(--font-ja);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .process-step__desc {
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1024px) {
+      .all-works-grid { grid-template-columns: 1fr 1fr; }
+      .all-works-grid .work-card:nth-child(3n+2) { margin-top: 0; }
+      .service-detail-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      .all-works-grid { grid-template-columns: 1fr; }
+      .service-detail-section { clip-path: none; margin-block: 0; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo__void">VOID</span><span class="logo__light">LIGHT</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="company.html" class="nav-link">About</a>
+      <a href="service.html" class="nav-link is-active">Works</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <a href="contact.html" class="btn btn--grad-border header-cta">Contact Us</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="company.html" class="nav-link">About</a>
+  <a href="service.html" class="nav-link">Works</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <p class="page-header__label">Works & Services</p>
+    <h1 class="page-header__title font-display">
+      すべての仕事が、<br><span class="gradient-text">私たちの証明。</span>
+    </h1>
+  </div>
+</div>
+
+<!-- ALL WORKS -->
+<section class="all-works-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Selected Works</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">作品集</h2>
+      </div>
+    </div>
+
+    <div class="works-filter reveal">
+      <button class="filter-btn is-active">All</button>
+      <button class="filter-btn">Branding</button>
+      <button class="filter-btn">UI/UX</button>
+      <button class="filter-btn">Motion</button>
+      <button class="filter-btn">Web Dev</button>
+    </div>
+
+    <div class="all-works-grid">
+      <article class="work-card reveal">
+        <img class="work-card__img" src="https://picsum.photos/seed/vl4/900/600" alt="Project HORIZON">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">Brand Identity</p>
+            <h3 class="work-card__title">Project HORIZON</h3>
+            <p class="work-card__year">2026</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal reveal--delay-1">
+        <img class="work-card__img" src="https://picsum.photos/seed/vl5/900/600" alt="NOVA Interface">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">UI/UX Design</p>
+            <h3 class="work-card__title">NOVA Interface</h3>
+            <p class="work-card__year">2025</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal reveal--delay-2">
+        <img class="work-card__img" src="https://picsum.photos/seed/vl6/900/600" alt="CIPHER Motion">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">Motion Design</p>
+            <h3 class="work-card__title">CIPHER Motion</h3>
+            <p class="work-card__year">2025</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal reveal--delay-1">
+        <img class="work-card__img" src="https://picsum.photos/seed/vl7/900/600" alt="PRISM Web">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">Web Development</p>
+            <h3 class="work-card__title">PRISM Web</h3>
+            <p class="work-card__year">2025</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal reveal--delay-2">
+        <img class="work-card__img" src="https://picsum.photos/seed/sv1/900/600" alt="ECHO Brand">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">Branding</p>
+            <h3 class="work-card__title">ECHO Brand System</h3>
+            <p class="work-card__year">2024</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal reveal--delay-3">
+        <img class="work-card__img" src="https://picsum.photos/seed/sv2/900/600" alt="FLUX App">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">UI/UX Design</p>
+            <h3 class="work-card__title">FLUX App Design</h3>
+            <p class="work-card__year">2024</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal">
+        <img class="work-card__img" src="https://picsum.photos/seed/sv3/900/600" alt="VOID Campaign">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">Creative Direction</p>
+            <h3 class="work-card__title">VOID Campaign</h3>
+            <p class="work-card__year">2024</p>
+          </div>
+        </div>
+      </article>
+      <article class="work-card reveal reveal--delay-1">
+        <img class="work-card__img" src="https://picsum.photos/seed/vl1/900/600" alt="DEEP Motion">
+        <div class="work-card__overlay">
+          <div class="work-card__info">
+            <p class="work-card__cat">Motion Design</p>
+            <h3 class="work-card__title">DEEP Motion Reel</h3>
+            <p class="work-card__year">2023</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE DETAIL -->
+<section class="service-detail-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Our Services</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">私たちが提供する、<span class="gradient-text">5つの力。</span></h2>
+        <p class="section-heading__ja">各サービスは独立して提供可能ですが、組み合わせることで最大の効果を発揮します。</p>
+      </div>
+    </div>
+
+    <div class="service-detail-grid">
+      <div class="service-detail-card glass-card reveal">
+        <div class="service-detail-card__num">01</div>
+        <h3 class="service-detail-card__name">ブランド戦略</h3>
+        <p class="service-detail-card__text">ブランドの核心にある「意志」を言語化し、市場を貫く一本の光線に変えます。競合分析からブランドアーキテクチャの構築まで、戦略の全域をカバーします。</p>
+        <div class="service-detail-card__tags">
+          <span class="service-tag">Brand Architecture</span>
+          <span class="service-tag">Positioning</span>
+          <span class="service-tag">Identity</span>
+        </div>
+      </div>
+      <div class="service-detail-card glass-card reveal reveal--delay-1">
+        <div class="service-detail-card__num">02</div>
+        <h3 class="service-detail-card__name">UI・UXデザイン</h3>
+        <p class="service-detail-card__text">ユーザーの深層心理を読み解き、摩擦ゼロの体験設計を実現します。リサーチからプロトタイプ、最終デザインシステムまで一貫して提供。</p>
+        <div class="service-detail-card__tags">
+          <span class="service-tag">UX Research</span>
+          <span class="service-tag">Prototyping</span>
+          <span class="service-tag">Design System</span>
+        </div>
+      </div>
+      <div class="service-detail-card glass-card reveal reveal--delay-2">
+        <div class="service-detail-card__num">03</div>
+        <h3 class="service-detail-card__name">モーションデザイン</h3>
+        <p class="service-detail-card__text">静止した画面に時間軸と感情を吹き込み、記憶に残る動きを創ります。UIアニメーションから映像制作まで対応します。</p>
+        <div class="service-detail-card__tags">
+          <span class="service-tag">UI Animation</span>
+          <span class="service-tag">After Effects</span>
+          <span class="service-tag">WebGL</span>
+        </div>
+      </div>
+      <div class="service-detail-card glass-card reveal reveal--delay-1">
+        <div class="service-detail-card__num">04</div>
+        <h3 class="service-detail-card__name">フロントエンド開発</h3>
+        <p class="service-detail-card__text">ピクセルパーフェクトなUIを、高速で壊れないコードに昇華させます。パフォーマンス最適化とアクセシビリティを標準装備。</p>
+        <div class="service-detail-card__tags">
+          <span class="service-tag">React / Next.js</span>
+          <span class="service-tag">Three.js</span>
+          <span class="service-tag">Performance</span>
+        </div>
+      </div>
+      <div class="service-detail-card glass-card reveal reveal--delay-2">
+        <div class="service-detail-card__num">05</div>
+        <h3 class="service-detail-card__name">クリエイティブディレクション</h3>
+        <p class="service-detail-card__text">すべてのクリエイティブに一貫した意志と方向性を与え、全体を支配します。プロジェクト全体の統括から、既存チームへの伴走支援も提供。</p>
+        <div class="service-detail-card__tags">
+          <span class="service-tag">Art Direction</span>
+          <span class="service-tag">Consulting</span>
+          <span class="service-tag">Workshop</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Our Process</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">4つのステップで、<span class="gradient-text">光を灯す。</span></h2>
+      </div>
+    </div>
+
+    <div class="process-steps">
+      <div class="reveal">
+        <div class="process-step__num">01</div>
+        <h3 class="process-step__name">Discovery</h3>
+        <p class="process-step__desc">ブランドの本質と課題を深掘り。ユーザーリサーチ、競合分析、ステークホルダーインタビューを通じて、光るべき核を見つける。</p>
+      </div>
+      <div class="reveal reveal--delay-1">
+        <div class="process-step__num">02</div>
+        <h3 class="process-step__name">Strategy</h3>
+        <p class="process-step__desc">発見した核を戦略に変換。コンセプト立案、情報設計、プロトタイプを反復し、方向性を確立する。</p>
+      </div>
+      <div class="reveal reveal--delay-2">
+        <div class="process-step__num">03</div>
+        <h3 class="process-step__name">Craft</h3>
+        <p class="process-step__desc">ビジュアル、モーション、コードのすべてを高密度で制作。1ピクセルの妥協もなく、体験を積み上げる。</p>
+      </div>
+      <div class="reveal reveal--delay-3">
+        <div class="process-step__num">04</div>
+        <h3 class="process-step__name">Launch & Evolve</h3>
+        <p class="process-step__desc">公開後も継続的に計測・改善。データと感性の両輪で、体験を育てていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding-block: var(--space-3xl); background: var(--color-surface-1);">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Pricing</p>
+      <div class="section-heading">
+        <h2 class="section-heading__en font-display">投資に見合う、<span class="gradient-text">3つのプラン。</span></h2>
+        <p class="section-heading__ja">プロジェクトの規模に合わせてお選びください。</p>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card glass-card reveal">
+        <p class="price-card__tier">Sprint</p>
+        <div class="price-card__price">¥500K〜</div>
+        <p class="price-card__desc">単体サービスに特化した、スピード感のあるプロジェクト向け。</p>
+        <ul class="price-card__features">
+          <li>単体サービス提供</li>
+          <li>4〜6週間の期間</li>
+          <li>デザインシステム基礎版</li>
+          <li>納品後1ヶ月サポート</li>
+        </ul>
+        <a href="contact.html" class="btn btn--ghost" style="width:100%; justify-content:center;">相談する</a>
+      </div>
+      <div class="price-card glass-card glass-card--purple price-card--featured reveal reveal--delay-1">
+        <p class="price-card__tier">Studio</p>
+        <div class="price-card__price">¥2M〜</div>
+        <p class="price-card__desc">複数サービスを組み合わせた、フルブランドリニューアル向け。</p>
+        <ul class="price-card__features">
+          <li>複数サービス統合提供</li>
+          <li>3〜6ヶ月の期間</li>
+          <li>フルデザインシステム</li>
+          <li>フロントエンド実装込み</li>
+          <li>納品後3ヶ月サポート</li>
+        </ul>
+        <a href="contact.html" class="btn btn--grad-fill" style="width:100%; justify-content:center;">相談する</a>
+      </div>
+      <div class="price-card glass-card reveal reveal--delay-2">
+        <p class="price-card__tier">Enterprise</p>
+        <div class="price-card__price">応相談</div>
+        <p class="price-card__desc">大規模なエンタープライズのデジタル変革パートナーシップ。</p>
+        <ul class="price-card__features">
+          <li>全サービス包括提供</li>
+          <li>長期パートナーシップ</li>
+          <li>専任チームアサイン</li>
+          <li>月次戦略レビュー</li>
+          <li>継続サポート</li>
+        </ul>
+        <a href="contact.html" class="btn btn--ghost" style="width:100%; justify-content:center;">相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="cta-band__bg-text" aria-hidden="true">WORK</div>
+  <div class="container">
+    <div class="cta-band__content reveal">
+      <h2 class="cta-band__title font-display">
+        次の傑作を、<span class="gradient-text--glow">共に創ろう。</span>
+      </h2>
+      <p class="cta-band__sub">どんな規模のプロジェクトでも、まずは話してみてください。</p>
+      <a href="contact.html" class="btn btn--grad-fill">
+        プロジェクトを相談する
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__logo">
+          <a href="index.html" class="site-logo"><span class="logo__void">VOID</span><span class="logo__light">LIGHT</span></a>
+        </div>
+        <p class="footer-brand__tagline">Where Darkness Meets Brilliance.</p>
+        <div class="footer-social">
+          <a href="#">X (Twitter)</a>
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="index.html" class="footer-nav-link">Home</a>
+        <a href="company.html" class="footer-nav-link">About</a>
+        <a href="service.html" class="footer-nav-link">Works</a>
+        <a href="service.html" class="footer-nav-link">Services</a>
+        <a href="contact.html" class="footer-nav-link">Contact</a>
+        <a href="#" class="footer-nav-link">Privacy</a>
+      </nav>
+      <div class="footer-info">
+        <p class="footer-info__copy">Tokyo, Japan<br>hello@voidlight.studio</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="footer-bottom">© 2026 VOIDLIGHT STUDIO. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
+  }, { passive: true });
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('is-open');
+    mobileNav.classList.toggle('is-open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Filter buttons (UI only, no actual filtering for static demo)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    });
+  });
+</script>
+</body>
+</html>
