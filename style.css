@@ -32,8 +32,8 @@
   --font-ja:       'Noto Sans JP', sans-serif;
 
   /* Font Sizes (fluid) */
-  --fs-display: clamp(3.5rem, 10vw, 9rem);
-  --fs-h1:      clamp(2rem, 5vw, 4.5rem);
+  --fs-display: clamp(2.2rem, 8vw, 9rem);
+  --fs-h1:      clamp(1.8rem, 5vw, 4.5rem);
   --fs-h2:      clamp(1.5rem, 3.5vw, 2.8rem);
   --fs-h3:      clamp(1.1rem, 2.2vw, 1.6rem);
   --fs-label:   clamp(0.65rem, 1.1vw, 0.75rem);
@@ -77,6 +77,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -86,6 +87,8 @@ body {
   font-size: var(--fs-body);
   line-height: 1.85;
   overflow-x: hidden;
+  width: 100%;
+  position: relative;
 }
 
 /* Noise overlay */
@@ -845,7 +848,7 @@ button {
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: var(--font-display);
-  font-size: clamp(8rem, 25vw, 22rem);
+  font-size: clamp(4rem, 20vw, 22rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   background: var(--gradient-brand);
@@ -1340,9 +1343,19 @@ button {
   .team-grid { grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
   .team-card:nth-child(even) { margin-top: 0; }
   .stats-row { grid-template-columns: 1fr 1fr; }
+  .service-item,
+  .service-item:nth-child(1),
+  .service-item:nth-child(3),
+  .service-item:nth-child(5) {
+    width: clamp(260px, 75vw, 320px);
+  }
 }
 
 @media (max-width: 480px) {
   .hero__cta { flex-direction: column; }
   .hero__cta .btn { text-align: center; justify-content: center; }
+  .footer-nav { grid-template-columns: 1fr; gap: var(--space-md); }
+  .footer-nav-link { text-align: center; }
+  .footer-social { justify-content: center; margin-top: var(--space-lg); }
+  .footer-brand { text-align: center; }
 }
